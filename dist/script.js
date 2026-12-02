@@ -317,6 +317,14 @@ function initializeSignExplorer() {
         else {
             updateVLibrasControls(sign, false);
         }
+        // Bring preview into view on stacked mobile layouts while respecting reduced motion
+        if (signPreview && window.matchMedia('(max-width: 859px)').matches) {
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            signPreview.scrollIntoView({
+                behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                block: 'nearest',
+            });
+        }
     };
     const renderCategory = (category) => {
         cancelPendingVLibrasTranslation();

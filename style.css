@@ -37,11 +37,16 @@ body {
   background: var(--bg-page);
   color: var(--color-text);
   line-height: 1.5;
+  overflow-x: clip;
 }
 
 button,
 input {
   font-family: inherit;
+}
+
+button {
+  touch-action: manipulation;
 }
 
 h1,
@@ -80,27 +85,28 @@ input:focus-visible {
   outline-offset: 2px;
 }
 
-/* Header */
+/* Header (Mobile-First) */
 .site-header {
   background: var(--bg-accent);
   color: #ffffff;
-  padding: 40px 20px;
+  padding: 1.25rem 1rem;
   text-align: center;
-  border-radius: var(--radius-lg);
-  margin-bottom: 1.5rem;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  margin-bottom: 1rem;
   box-shadow: var(--shadow-sm);
 }
 
 .site-header h1 {
-  margin: 0 0 0.5rem;
-  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  margin: 0;
+  font-size: clamp(1.15rem, 3.8vw, 1.9rem);
+  line-height: 1.35;
   color: #222222;
 }
 
 main {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 0.75rem;
 }
 
 /* Hero */
@@ -143,47 +149,46 @@ main {
 
 /* Signs Explorer Section (Mobile-First) */
 .signs-section {
-  padding: 1.25rem 0.5rem;
-  margin-bottom: 1.5rem;
+  padding: 0.75rem 0;
+  margin-bottom: 1.25rem;
   text-align: center;
 }
 
 .signs-header {
   text-align: center;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .signs-header h2 {
   margin: 0 0 0.35rem;
-  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  font-size: clamp(1.35rem, 3.5vw, 1.9rem);
 }
 
 .category-description {
   margin: 0;
   color: var(--color-text-muted);
-  font-size: 0.98rem;
+  font-size: 0.95rem;
 }
 
-/* WAI-ARIA Category Tabs */
+/* WAI-ARIA Category Tabs (Mobile-First: single row on phones) */
 .category-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.65rem;
-  margin-bottom: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
   padding-bottom: 0.75rem;
   border-bottom: 2px solid var(--color-border);
 }
 
 .category-tab {
   min-height: 44px;
-  padding: 0.65rem 1.35rem;
+  padding: 0.6rem 0.4rem;
   border: 2px solid var(--color-primary);
   border-radius: var(--radius-md);
   background-color: var(--color-surface);
   color: var(--color-primary);
-  font-size: 1rem;
-  font-weight: bold;
+  font-size: 0.92rem;
+  font-weight: 700;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
   transition: background 0.3s, color 0.3s, transform 0.3s;
@@ -230,18 +235,14 @@ main {
 }
 
 .signs-grid--alphabet {
-  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
-  gap: 0.625rem;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 0.45rem;
 }
 
-.signs-grid--greetings {
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 0.75rem;
-}
-
+.signs-grid--greetings,
 .signs-grid--interactions {
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
 }
 
 .sign-btn {
@@ -513,12 +514,12 @@ main {
   background: var(--bg-footer);
   color: #ffffff;
   text-align: center;
-  padding: 12px 8px;
+  padding: 1rem 0.75rem calc(1rem + env(safe-area-inset-bottom));
   box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .site-footer p {
-  margin: 0.75rem 0 0;
+  margin: 0.5rem 0 0;
   font-size: 0.9rem;
 }
 
@@ -526,11 +527,16 @@ main {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 15px;
+  gap: 0.5rem;
   margin-top: 4px;
 }
 
 .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
   color: var(--color-primary);
   text-decoration: none;
   transition: color 0.3s, transform 0.3s;
@@ -541,10 +547,46 @@ main {
   transform: scale(1.1);
 }
 
-/* Tablet & Desktop Breakpoints (Mobile-First) */
+/* Mobile-First Progressive Breakpoints */
+@media (min-width: 340px) {
+  .signs-grid--greetings,
+  .signs-grid--interactions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+}
+
 @media (min-width: 640px) {
+  .site-header {
+    padding: 2.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
   main {
     padding: 1.5rem;
+  }
+
+  .signs-section {
+    padding: 1.25rem 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .category-tab {
+    padding: 0.65rem 1.35rem;
+    font-size: 1rem;
+  }
+
+  .signs-grid--alphabet {
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+    gap: 0.65rem;
   }
 
   .word-controls {
