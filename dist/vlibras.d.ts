@@ -1,3 +1,4 @@
+export type VLibrasOpenResult = 'already-open' | 'opened' | 'needs-manual-open' | 'unavailable';
 interface VLibrasWidgetApi {
     readonly url?: string;
 }
@@ -11,6 +12,6 @@ declare global {
     }
 }
 export declare function isVLibrasOpen(): boolean;
-export declare function openVLibrasIfClosed(): 'opened' | 'already-open' | 'unavailable';
+export declare function openVLibrasIfClosed(onResult: (result: VLibrasOpenResult) => void): void;
 export {};
 //# sourceMappingURL=vlibras.d.ts.map

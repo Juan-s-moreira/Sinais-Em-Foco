@@ -13,7 +13,7 @@
     />
     <meta name="robots" content="index, follow" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sinais Em Foco - Aprenda linguagem de sinais</title>
+    <title>Sinais em Foco - Aprenda Libras</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,32 +24,21 @@
     <link rel="shortcut icon" href="./assets/capa.png" type="image/x-icon" />
   </head>
   <body>
-    <header class="hero site-header">
-        <h1>
-          Bem-vindo ao Sinais Em Foco! <br />
-          Nosso objetivo é facilitar e levar o aprendizado da linguagem de
-          sinais às pessoas.
-        </h1>
+    <header class="site-header" translate="no" vw-ignore>
+      <div class="site-header-inner">
+        <h1>Sinais em Foco</h1>
+        <p class="site-subtitle">
+          Aprenda Libras de forma visual e interativa.
+        </p>
+      </div>
     </header>
 
     <main>
-      <!-- <section id="hero" class="hero">
-        <p>
-          Bem-vindo ao Sinais Em Foco! <br />
-          Nosso objetivo é facilitar e levar o aprendizado da linguagem de
-          sinais às pessoas.
-        </p>
-        <a href="#alfabeto" class="cta-btn">Comece Agora</a>
-      </section> -->
-
-      <section id="alfabeto" class="signs-section" aria-labelledby="category-heading">
-        <div class="signs-header">
-          <h2 id="category-heading">Alfabeto em Libras</h2>
-          <p id="category-description" class="category-description">
-            Selecione uma letra para visualizar o sinal correspondente.
-          </p>
-        </div>
-
+      <section
+        id="alfabeto"
+        class="signs-section"
+        aria-labelledby="category-heading"
+      >
         <div
           id="category-tabs"
           class="category-tabs"
@@ -108,6 +97,13 @@
           role="tabpanel"
           aria-labelledby="tab-alphabet"
         >
+          <div class="signs-header" translate="no" vw-ignore>
+            <h2 id="category-heading">Alfabeto em Libras</h2>
+            <p id="category-description" class="category-description">
+              Selecione uma letra para visualizar o sinal correspondente.
+            </p>
+          </div>
+
           <div
             id="vlibras-category-guide"
             class="vlibras-guide"
@@ -117,9 +113,8 @@
             vw-ignore
             hidden
           >
-            <strong>Como assistir em 3D com o VLibras:</strong> selecione uma
-            expressão abaixo e clique no botão do cartão de visualização para
-            abrir o avatar 3D e assistir ao sinal.
+            <strong>Dica VLibras:</strong> clique em um cartão ou no botão de
+            visualização para ver o sinal no avatar 3D.
           </div>
 
           <div
@@ -137,10 +132,15 @@
             <div id="sign-media" class="sign-media" translate="no" vw-ignore>
               <img
                 src="./assets/capa.png"
-                alt="Ilustração de capa do projeto Sinais Em Foco"
+                alt="Ilustração de capa do projeto Sinais em Foco"
               />
             </div>
-            <figcaption id="sign-caption" class="sign-caption" translate="no" vw-ignore>
+            <figcaption
+              id="sign-caption"
+              class="sign-caption"
+              translate="no"
+              vw-ignore
+            >
               <h3 id="sign-caption-title" class="sign-caption-title">
                 Alfabeto em Libras
               </h3>
@@ -155,7 +155,7 @@
                 translate="no"
                 vw-ignore
               >
-                Clique abaixo para assistir no VLibras:
+                Assistir no avatar 3D do VLibras:
               </span>
               <button
                 type="button"
@@ -178,40 +178,55 @@
       </section>
 
       <section id="palavra" class="word-section" aria-labelledby="word-heading">
-        <h2 id="word-heading">
-          Vamos começar com o seu nome e palavras básicas?
-        </h2>
-        <div class="word-controls">
-          <label for="input-palavra" class="sr-only">
-            Digite uma palavra para traduzir em Libras
-          </label>
-          <input
-            type="text"
-            id="input-palavra"
-            name="tradutor-libras"
-            autocomplete="off"
-            placeholder="Digite uma palavra para traduzir"
-          />
-          <button type="button" id="mostrar-img" class="primary-btn" translate="no" vw-ignore>
-            Mostrar palavra
-          </button>
-        </div>
-        <div
-          id="img-palavra"
-          class="img-palavra"
-          aria-live="polite"
-          aria-label="Tradução da palavra em sinais do alfabeto manual"
-        ></div>
+        <details class="word-drawer">
+          <summary
+            id="word-heading"
+            class="word-drawer-summary"
+            translate="no"
+            vw-ignore
+          >
+            <span>Soletrar uma palavra ou nome em Libras</span>
+          </summary>
+          <div class="word-drawer-body">
+            <div class="word-controls">
+              <label for="input-palavra" class="sr-only">
+                Digite uma palavra para traduzir em Libras
+              </label>
+              <input
+                type="text"
+                id="input-palavra"
+                name="tradutor-libras"
+                autocomplete="off"
+                placeholder="Digite uma palavra ou seu nome"
+              />
+              <button
+                type="button"
+                id="mostrar-img"
+                class="primary-btn"
+                translate="no"
+                vw-ignore
+              >
+                Mostrar palavra
+              </button>
+            </div>
+            <div
+              id="img-palavra"
+              class="img-palavra"
+              aria-live="polite"
+              aria-label="Tradução da palavra em sinais do alfabeto manual"
+            ></div>
+          </div>
+        </details>
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" translate="no" vw-ignore>
       <div class="footer-links">
         <a href="https://github.com/Juan-s-moreira">GitHub</a>
         <a href="https://www.linkedin.com/in/juan-s-moreira/">LinkedIn</a>
         <a href="mailto:juan.moreira62@outlook.com">Email</a>
       </div>
-      <p>&copy; 2024 Sinais Em Foco. Todos os direitos reservados.</p>
+      <p>&copy; 2024 Sinais em Foco. Todos os direitos reservados.</p>
     </footer>
 
     <div vw class="enabled">

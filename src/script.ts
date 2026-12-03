@@ -323,19 +323,23 @@ function initializeSignExplorer(): void {
         return;
       }
 
-      const openResult = openVLibrasIfClosed();
-      if (!vlibrasStatus) {
-        return;
-      }
+      const selectedSign = activeSign;
+      openVLibrasIfClosed((openResult) => {
+        if (!vlibrasStatus || activeSign?.id !== selectedSign.id) {
+          return;
+        }
 
-      if (openResult === 'already-open') {
-        vlibrasStatus.textContent = `Exibindo "${activeSign.vlibrasText}" no avatar 3D do VLibras.`;
-      } else if (openResult === 'opened') {
-        vlibrasStatus.textContent = `Avatar 3D aberto! Assim que carregar, clique novamente em "${activeSign.vlibrasText}" para assistir ao sinal.`;
-      } else {
-        vlibrasStatus.textContent =
-          'O widget do VLibras ainda está carregando ou indisponível no momento.';
-      }
+        if (openResult === 'already-open') {
+          vlibrasStatus.textContent = `Exibindo "${selectedSign.vlibrasText}" no avatar 3D do VLibras.`;
+        } else if (openResult === 'opened') {
+          vlibrasStatus.textContent = `Avatar 3D aberto! Assim que carregar, clique novamente em "${selectedSign.vlibrasText}" para assistir ao sinal.`;
+        } else if (openResult === 'needs-manual-open') {
+          vlibrasStatus.textContent = `Clique no ícone azul do VLibras na lateral direita para abrir o avatar 3D e depois clique em "${selectedSign.vlibrasText}".`;
+        } else {
+          vlibrasStatus.textContent =
+            'O widget do VLibras ainda está carregando ou indisponível no momento.';
+        }
+      });
     });
   }
 
