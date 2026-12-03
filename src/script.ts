@@ -2,14 +2,7 @@ import { ALPHABET_SIGNS } from './alphabet.js';
 import { SIGN_CATALOG } from './catalog.js';
 import { isSignCategory } from './types.js';
 import type { PlaceholderIcon, SignCategory, SignItem } from './types.js';
-import {
-  cancelPendingVLibrasTranslation,
-  openAndTranslateInVLibras,
-  preventVLibrasClickCapture,
-  translateIfVLibrasOpen,
-  translateInVLibras,
-} from './vlibras.js';
-import type { VLibrasActionStatus } from './vlibras.js';
+import { isVLibrasOpen, openVLibrasIfClosed } from './vlibras.js';
 
 const DEFAULT_COVER_SRC = './assets/capa.png';
 const DEFAULT_COVER_ALT = 'Ilustração de capa do projeto Sinais Em Foco';
@@ -284,14 +277,6 @@ function initializeSignExplorer(): void {
     return;
   }
 
-  // Prevent VLibras from reading helper notes, badges, or long descriptions when clicked
-  if (vlibrasCategoryGuide) {
-    preventVLibrasClickCapture(vlibrasCategoryGuide);
-  }
-  if (signPreview) {
-    preventVLibrasClickCapture(signPreview);
-  }
-
   const tabButtons = Array.from(
     tabList.querySelectorAll<HTMLButtonElement>('[role="tab"]')
   );
@@ -307,48 +292,10 @@ function initializeSignExplorer(): void {
   let activeCategory: SignCategory = 'alphabet';
   let activeSign: SignItem | null = null;
 
-  const setVLibrasButtonBusy = (isBusy: boolean): void => {
-    if (!vlibrasTriggerBtn) {
-      return;
-    }
-
-    if (isBusy) {
-      vlibrasTriggerBtn.setAttribute('aria-busy', 'true');
-      vlibrasTriggerBtn.textContent = 'Abrindo VLibras...';
-    } else {
-      vlibrasTriggerBtn.removeAttribute('aria-busy');
-      vlibrasTriggerBtn.textContent = 'Ver no VLibras';
-    }
-  };
-
-  const applyVLibrasStatus = (sign: SignItem, status: VLibrasActionStatus): void => {
-    if (!vlibrasStatus) {
-      return;
-    }
-
-    if (status === 'opening') {
-      setVLibrasButtonBusy(true);
-      vlibrasStatus.textContent = `Abrindo o avatar 3D do VLibras para mostrar "${sign.vlibrasText}"...`;
-      return;
-    }
-
-    setVLibrasButtonBusy(false);
-
-    if (status === 'translating') {
-      vlibrasStatus.textContent = `Exibindo "${sign.vlibrasText}" no avatar 3D do VLibras.`;
-      return;
-    }
-
-    vlibrasStatus.textContent =
-      'O widget do VLibras ainda está carregando ou indisponível no momento.';
-  };
-
-  const updateVLibrasControls = (sign: SignItem | null, translatedLive: boolean): void => {
+  const updateVLibrasControls = (sign: SignItem | null): void => {
     if (!vlibrasActions || !vlibrasTriggerBtn || !vlibrasStatus) {
       return;
     }
-
-    setVLibrasButtonBusy(false);
 
     if (!sign || !SIGN_CATALOG[sign.category].supportsVLibras) {
       vlibrasActions.hidden = true;
@@ -357,31 +304,38 @@ function initializeSignExplorer(): void {
     }
 
     vlibrasActions.hidden = false;
+    // Populate #vlibras-trigger-btn exclusively with sign.vlibrasText so VLibras translates it directly
+    vlibrasTriggerBtn.textContent = sign.vlibrasText;
     vlibrasTriggerBtn.setAttribute(
       'aria-label',
-      `Abrir o avatar 3D do VLibras e ver a expressão ${sign.vlibrasText}`
+      `Assistir ao sinal "${sign.vlibrasText}" no avatar 3D do VLibras`
     );
 
-    vlibrasStatus.textContent = translatedLive
-      ? `Exibindo "${sign.vlibrasText}" no avatar 3D do VLibras.`
-      : `Clique em "Ver no VLibras" para abrir o avatar 3D e assistir ao sinal "${sign.vlibrasText}".`;
+    vlibrasStatus.textContent = isVLibrasOpen()
+      ? `Clique em "${sign.vlibrasText}" acima para o avatar 3D executar o sinal.`
+      : `Clique em "${sign.vlibrasText}" acima para abrir o avatar 3D do VLibras.`;
   };
 
   if (vlibrasTriggerBtn) {
-    vlibrasTriggerBtn.addEventListener('click', (event: MouseEvent) => {
-      // Stop native button text ("Ver no VLibras") from bubbling to VLibras
-      event.stopPropagation();
-
+    // Standard listener (no vw-ignore) so real user clicks (isTrusted: true) pass natively to VLibras
+    vlibrasTriggerBtn.addEventListener('click', () => {
       if (!activeSign || !SIGN_CATALOG[activeSign.category].supportsVLibras) {
         return;
       }
 
-      const selectedSign = activeSign;
-      openAndTranslateInVLibras(selectedSign.vlibrasText, (status) => {
-        if (activeSign?.id === selectedSign.id) {
-          applyVLibrasStatus(selectedSign, status);
-        }
-      });
+      const openResult = openVLibrasIfClosed();
+      if (!vlibrasStatus) {
+        return;
+      }
+
+      if (openResult === 'already-open') {
+        vlibrasStatus.textContent = `Exibindo "${activeSign.vlibrasText}" no avatar 3D do VLibras.`;
+      } else if (openResult === 'opened') {
+        vlibrasStatus.textContent = `Avatar 3D aberto! Assim que carregar, clique novamente em "${activeSign.vlibrasText}" para assistir ao sinal.`;
+      } else {
+        vlibrasStatus.textContent =
+          'O widget do VLibras ainda está carregando ou indisponível no momento.';
+      }
     });
   }
 
@@ -394,13 +348,12 @@ function initializeSignExplorer(): void {
     signMediaContainer.replaceChildren(coverImage);
     signCaptionTitle.textContent = config.heading;
     signCaptionDescription.textContent = config.supportsVLibras
-      ? 'Selecione uma expressão para ver a descrição do movimento e clique em "Ver no VLibras" para abrir o avatar 3D.'
+      ? 'Selecione uma expressão para ver a descrição do movimento e clique no botão do cartão para assistir no avatar 3D do VLibras.'
       : config.description;
-    updateVLibrasControls(null, false);
+    updateVLibrasControls(null);
   };
 
   const renderSelectedSign = (sign: SignItem): void => {
-    cancelPendingVLibrasTranslation();
     activeSign = sign;
     signMediaContainer.replaceChildren(createSignMediaElement(sign));
     signCaptionTitle.textContent =
@@ -414,12 +367,7 @@ function initializeSignExplorer(): void {
       button.classList.toggle('is-active', isSelected);
     });
 
-    if (SIGN_CATALOG[sign.category].supportsVLibras) {
-      const translatedLive = translateIfVLibrasOpen(sign.vlibrasText);
-      updateVLibrasControls(sign, translatedLive);
-    } else {
-      updateVLibrasControls(sign, false);
-    }
+    updateVLibrasControls(sign);
 
     // Bring preview into view on stacked mobile layouts while respecting reduced motion
     if (signPreview && window.matchMedia('(max-width: 859px)').matches) {
@@ -434,7 +382,6 @@ function initializeSignExplorer(): void {
   };
 
   const renderCategory = (category: SignCategory): void => {
-    cancelPendingVLibrasTranslation();
     activeCategory = category;
     activeSign = null;
 
@@ -466,8 +413,6 @@ function initializeSignExplorer(): void {
       button.type = 'button';
       button.className = `sign-btn sign-btn--${category}`;
       button.dataset.signId = sign.id;
-      button.textContent = sign.label;
-      button.setAttribute('translate', 'no');
       button.setAttribute('aria-pressed', 'false');
       button.setAttribute(
         'aria-label',
@@ -476,9 +421,23 @@ function initializeSignExplorer(): void {
           : `Ver sinal da letra ${sign.label} em Libras`
       );
 
-      button.addEventListener('click', (event: MouseEvent) => {
-        // Prevent VLibras from capturing raw labels with slashes/parentheses
-        event.stopPropagation();
+      // Keep only sign.vlibrasText in the DOM text node so VLibras translates it cleanly;
+      // display extra punctuation/slashes/subtitles via CSS ::after (excluded from innerText)
+      const labelSpan = document.createElement('span');
+      labelSpan.className = 'sign-btn-text';
+      labelSpan.textContent = sign.vlibrasText;
+
+      if (sign.label !== sign.vlibrasText) {
+        if (sign.label.startsWith(sign.vlibrasText)) {
+          labelSpan.dataset.suffix = sign.label.slice(sign.vlibrasText.length);
+        } else {
+          labelSpan.dataset.subtitle = sign.label;
+        }
+      }
+
+      button.appendChild(labelSpan);
+
+      button.addEventListener('click', () => {
         renderSelectedSign(sign);
       });
 
@@ -490,8 +449,7 @@ function initializeSignExplorer(): void {
   };
 
   tabButtons.forEach((tab, index) => {
-    tab.addEventListener('click', (event: MouseEvent) => {
-      event.stopPropagation();
+    tab.addEventListener('click', () => {
       const rawCategory = tab.dataset.category;
       if (rawCategory && isSignCategory(rawCategory) && rawCategory !== activeCategory) {
         renderCategory(rawCategory);
@@ -565,14 +523,9 @@ function initializeWordTranslator(): void {
     }
 
     wordOutput.appendChild(fragment);
-    translateInVLibras(rawWord);
   };
 
-  translateButton.setAttribute('translate', 'no');
-  translateButton.addEventListener('click', (event: MouseEvent) => {
-    event.stopPropagation();
-    translateWord();
-  });
+  translateButton.addEventListener('click', translateWord);
 
   wordInput.addEventListener('keydown', (event: KeyboardEvent) => {
     if (event.key === 'Enter') {

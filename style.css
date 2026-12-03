@@ -72,12 +72,6 @@ h3 {
   border: 0;
 }
 
-.vlibras-bridge {
-  position: fixed;
-  left: -9999px;
-  top: 0;
-}
-
 a:focus-visible,
 button:focus-visible,
 input:focus-visible {
@@ -277,6 +271,25 @@ main {
   padding: 0.85rem 1rem;
 }
 
+.sign-btn-text {
+  display: block;
+  width: 100%;
+}
+
+.sign-btn-text[data-suffix]::after {
+  content: attr(data-suffix);
+}
+
+.sign-btn-text[data-subtitle]::after {
+  content: attr(data-subtitle);
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.25;
+  opacity: 0.92;
+  margin-top: 0.2rem;
+}
+
 .sign-btn:hover {
   background: var(--bg-accent-hover);
   transform: translateY(-3px);
@@ -377,9 +390,10 @@ main {
 }
 
 .sign-vlibras-actions {
-  margin-top: 1rem;
-  padding-top: 0.85rem;
+  padding: 0.85rem 1.25rem 1rem;
   border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  text-align: left;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -387,6 +401,12 @@ main {
 
 .sign-vlibras-actions[hidden] {
   display: none;
+}
+
+.vlibras-trigger-hint {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
 }
 
 .vlibras-btn {

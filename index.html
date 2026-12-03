@@ -56,6 +56,7 @@
           role="tablist"
           aria-label="Categorias de sinais em Libras"
           translate="no"
+          vw-ignore
         >
           <button
             type="button"
@@ -66,6 +67,8 @@
             aria-controls="signs-panel"
             data-category="alphabet"
             tabindex="0"
+            translate="no"
+            vw-ignore
           >
             Alfabeto
           </button>
@@ -78,6 +81,8 @@
             aria-controls="signs-panel"
             data-category="greetings"
             tabindex="-1"
+            translate="no"
+            vw-ignore
           >
             Saudações
           </button>
@@ -90,6 +95,8 @@
             aria-controls="signs-panel"
             data-category="interactions"
             tabindex="-1"
+            translate="no"
+            vw-ignore
           >
             Interações
           </button>
@@ -107,12 +114,12 @@
             role="note"
             aria-label="Como usar o VLibras com as expressões"
             translate="no"
+            vw-ignore
             hidden
           >
-            <strong>Como assistir em 3D com o VLibras:</strong> selecione
-            qualquer expressão abaixo e clique no icone azul ao lado direito ou em <em>"Ver no VLibras"</em> para
-            abrir o avatar 3D e assistir ao sinal. Com o avatar aberto, clicar
-            em outras expressões atualiza a tradução automaticamente.
+            <strong>Como assistir em 3D com o VLibras:</strong> selecione uma
+            expressão abaixo e clique no botão do cartão de visualização para
+            abrir o avatar 3D e assistir ao sinal.
           </div>
 
           <div
@@ -126,38 +133,46 @@
             class="sign-preview"
             aria-live="polite"
             aria-atomic="true"
-            translate="no"
           >
-            <div id="sign-media" class="sign-media">
+            <div id="sign-media" class="sign-media" translate="no" vw-ignore>
               <img
                 src="./assets/capa.png"
                 alt="Ilustração de capa do projeto Sinais Em Foco"
               />
             </div>
-            <figcaption id="sign-caption" class="sign-caption">
+            <figcaption id="sign-caption" class="sign-caption" translate="no" vw-ignore>
               <h3 id="sign-caption-title" class="sign-caption-title">
                 Alfabeto em Libras
               </h3>
               <p id="sign-caption-description" class="sign-caption-description">
                 Selecione uma letra para visualizar o sinal correspondente.
               </p>
-              <div id="sign-vlibras-actions" class="sign-vlibras-actions" hidden>
-                <button
-                  type="button"
-                  id="vlibras-trigger-btn"
-                  class="vlibras-btn"
-                  translate="no"
-                >
-                  Ver no VLibras
-                </button>
-                <p
-                  id="vlibras-status"
-                  class="vlibras-status"
-                  role="status"
-                  aria-live="polite"
-                ></p>
-              </div>
             </figcaption>
+            <div id="sign-vlibras-actions" class="sign-vlibras-actions" hidden>
+              <span
+                id="vlibras-trigger-hint"
+                class="vlibras-trigger-hint"
+                translate="no"
+                vw-ignore
+              >
+                Clique abaixo para assistir no VLibras:
+              </span>
+              <button
+                type="button"
+                id="vlibras-trigger-btn"
+                class="vlibras-btn"
+              >
+                Ver no VLibras
+              </button>
+              <p
+                id="vlibras-status"
+                class="vlibras-status"
+                role="status"
+                aria-live="polite"
+                translate="no"
+                vw-ignore
+              ></p>
+            </div>
           </figure>
         </div>
       </section>
@@ -177,7 +192,7 @@
             autocomplete="off"
             placeholder="Digite uma palavra para traduzir"
           />
-          <button type="button" id="mostrar-img" class="primary-btn">
+          <button type="button" id="mostrar-img" class="primary-btn" translate="no" vw-ignore>
             Mostrar palavra
           </button>
         </div>

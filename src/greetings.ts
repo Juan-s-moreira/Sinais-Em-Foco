@@ -70,7 +70,7 @@ export const GREETINGS_SIGNS: readonly SignItem[] = [
     id: 'obrigado',
     category: 'greetings',
     label: 'Obrigado(a)',
-    vlibrasText: 'Obrigado',
+    vlibrasText: 'Agradecer',
     mediaSrc: './assets/greetings/obrigado.png',
     mediaStatus: 'placeholder',
     placeholderIcon: 'gratitude',
